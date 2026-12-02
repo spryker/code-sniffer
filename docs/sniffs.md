@@ -181,6 +181,7 @@ Spryker (99 sniffs)
 - Spryker.ControlStructures.ElseIfDeclaration
 - Spryker.ControlStructures.NoInlineAssignment
 - Spryker.DependencyProvider.FacadeNotInBridgeReturned
+- Spryker.DependencyProvider.PluginMethodApiAnnotation
 - Spryker.Factory.CreateVsGetMethods
 - Spryker.Factory.NoPrivateMethods
 - Spryker.Factory.OneNewPerMethod
