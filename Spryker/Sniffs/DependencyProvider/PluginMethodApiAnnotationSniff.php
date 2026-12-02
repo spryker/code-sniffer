@@ -11,8 +11,10 @@ use PHP_CodeSniffer\Files\File;
 use Spryker\Sniffs\AbstractSniffs\AbstractSprykerSniff;
 
 /**
- * Methods of a DependencyProvider that provide plugins are the extension points of a module,
- * they must be marked with `@api`.
+ * Methods of a core DependencyProvider that provide plugins are the extension points of a module,
+ * projects override them, so they must be marked with `@api`.
+ *
+ * Note: This sniff will only run on Spryker Core files.
  */
 class PluginMethodApiAnnotationSniff extends AbstractSprykerSniff
 {
@@ -42,7 +44,7 @@ class PluginMethodApiAnnotationSniff extends AbstractSprykerSniff
      */
     public function process(File $phpCsFile, $stackPointer): void
     {
-        if (!$this->isProvider($phpCsFile) || !$this->isPluginProvidingMethod($phpCsFile, $stackPointer)) {
+        if (!$this->isCoreProvider($phpCsFile) || !$this->isPluginProvidingMethod($phpCsFile, $stackPointer)) {
             return;
         }
 
@@ -64,8 +66,12 @@ class PluginMethodApiAnnotationSniff extends AbstractSprykerSniff
         $this->addApiTag($phpCsFile, $stackPointer);
     }
 
-    protected function isProvider(File $phpCsFile): bool
+    protected function isCoreProvider(File $phpCsFile): bool
     {
+        if (!$this->isCore($phpCsFile)) {
+            return false;
+        }
+
         $className = $this->getClassName($phpCsFile);
 
         return substr($className, -strlen(static::PROVIDER_SUFFIX)) === static::PROVIDER_SUFFIX
