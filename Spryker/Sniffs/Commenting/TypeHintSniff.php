@@ -267,7 +267,7 @@ class TypeHintSniff extends AbstractSprykerSniff
                 }
             } elseif (
                 $type instanceof ArrayShapeNode ||
-                ($type instanceof GenericTypeNode && $type->type instanceof IdentifierTypeNode && $type->type->name === 'array')
+                ($type instanceof GenericTypeNode && (string)$type->type === 'array')
             ) {
                 $sortName = 'array';
             }
